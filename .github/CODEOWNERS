@@ -1,0 +1,14 @@
+# HireMind AI CODEOWNERS
+# These owners will be automatically requested for review when a PR touches matching files.
+# Replace '@hiremind-ai/maintainers' with your actual GitHub username or team handle.
+
+# Global default owners for all repository files
+* @hiremind-ai/maintainers
+
+# CI / Infrastructure ownership
+/.github/ @hiremind-ai/maintainers
+/drizzle.config.js @hiremind-ai/maintainers
+
+# Documentation ownership
+/docs/ @hiremind-ai/maintainers
+/*.md @hiremind-ai/maintainers
