@@ -4,49 +4,34 @@ on:
   push:
     branches:
       - main
-      - master
   pull_request:
     branches:
       - main
-      - master
 
 jobs:
   validate:
-    name: Build & Validate (Node ${{ matrix.node-version }})
+    name: Build & Validate
     runs-on: ubuntu-latest
 
-    strategy:
-      fail-fast: true
-      matrix:
-        node-version: [18.x, 20.x]
-
     steps:
-      - name: Checkout Code Repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Node.js Environment
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node-version }}
-          cache: "npm"
+          node-version: 22
 
-      - name: Install Project Dependencies
-        run: npm ci
+      - run: npm install
 
-      - name: Verify Code Formatting
-        run: npm run format:check
+      - run: npm run format:check
 
-      - name: Execute ESLint Code Analysis
-        run: npm run lint
+      - run: npm run lint
 
-      - name: Execute TypeScript Type Checks
-        run: npm run type-check
+      - run: npm run type-check
 
-      - name: Compile Next.js Production Build
-        run: npm run build
+      - run: npm run build
         env:
-          NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_test_mock
-          CLERK_SECRET_KEY: sk_test_mock
-          GEMINI_API_KEY: mock_key
-          DATABASE_URL: postgresql://mock:mock@localhost:5432/mock
-          DRIZZLE_DB_URL: postgresql://mock:mock@localhost:5432/mock
+          NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}
+          CLERK_SECRET_KEY: ${{ secrets.CLERK_SECRET_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DRIZZLE_DB_URL: ${{ secrets.DRIZZLE_DB_URL }}
